@@ -1,4 +1,47 @@
 # AutoTest_RF
+
+Wi-Fi RF／DFS 頻道自動化測試工具。以 Selenium 操作路由器無線設定頁面，
+搭配 Tkinter GUI，自動切換 5GHz DFS 頻道並配合訊號產生器（ESG）與
+量測介面進行驗證，過程即時顯示 log。
+
+## 功能
+
+- 自動登入 DUT 無線設定頁，切換 5GHz 頻道（含 DFS 頻道 100–144）
+- 串接 ESG 訊號產生器與量測頁面，模擬雷達訊號情境
+- Tkinter GUI 操作、倒數計時與即時 log
+- 使用 WebDriverWait 顯式等待，降低頁面載入造成的失敗
+
+## 環境
+
+- Python 3.9+（Tkinter 為標準函式庫）
+- Google Chrome
+
+```bash
+pip install selenium
+```
+
+## 使用
+
+1. 依測試環境修改 `main.py` 上方的 DUT／ESG／量測設備 IP
+2. 執行：
+
+```bash
+python main.py
+```
+
+## 檔案
+
+- `main.py`：主程式（GUI + 頻道切換流程）
+- `main_RF.py`、`main_20250303.py`：RF 測試的較早版本，保留供對照
+
+## 注意
+
+- 帳號密碼等參數請改為自己的測試環境值，不要把正式環境密碼提交到版控
+
+---
+
+## 背景知識：DFS 是什麼
+
 DFS (Dynamic Frequency Selection) is a wireless communication technology primarily used in **5GHz bands** within Wi-Fi 5 (802.11ac) and Wi-Fi 6 (802.11ax) standards.  
 It allows wireless devices to dynamically adjust channels within certain frequency ranges to avoid interfering with radar systems or other protected communication equipment.
 
