@@ -15,10 +15,10 @@ class RouterTestApp:
         self.driver = None
         self.log_text = None
         self.channel_options = ["自動","100", "104", "108", "112", "116", "120", "124", "128", "132", "136", "140", "144", "149", "153", "157", "161", "165"]
-        self.dut_url = "http://192.168.50.1/Main_Login.asp"
-        self.dut_url_wifi = "http://192.168.50.1/Advanced_Wireless_Content.asp"
-        self.esg_url = "http://192.168.50.18/display"
-        self.wave_url = "http://192.168.50.14/remote_fp.html"
+        self.dut_url = f"http://{os.environ.get('DUT_IP', '')}/Main_Login.asp"
+        self.dut_url_wifi = f"http://{os.environ.get('DUT_IP', '')}/Advanced_Wireless_Content.asp"
+        self.esg_url = f"http://{os.environ.get('DUT_IP', '')}/display"
+        self.wave_url = f"http://{os.environ.get('DUT_IP', '')}/remote_fp.html"
         self.http_username = "admin"
         self.http_password = "admin"
         self.setup_logging()

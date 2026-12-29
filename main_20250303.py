@@ -17,10 +17,10 @@ channel_options = ["自動","100", "104", "108", "112",
                 "149", "153", "157", "161", "165"]
 
 # 設定基本資訊
-dut_url = "http://192.168.50.1/Main_Login.asp"
-dut_url_wifi = "http://192.168.50.1/Advanced_Wireless_Content.asp"
-esg_url = "http://192.168.50.18/display"
-wave_url = "http://192.168.50.14/remote_fp.html"
+dut_url = f"http://{os.environ.get('DUT_IP', '')}/Main_Login.asp"
+dut_url_wifi = f"http://{os.environ.get('DUT_IP', '')}/Advanced_Wireless_Content.asp"
+esg_url = f"http://{os.environ.get('DUT_IP', '')}/display"
+wave_url = f"http://{os.environ.get('DUT_IP', '')}/remote_fp.html"
 http_username = "admin"
 http_password = "admin"
 
