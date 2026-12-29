@@ -20,7 +20,7 @@ class RouterTestApp:
         self.esg_url = f"http://{os.environ.get('DUT_IP', '')}/display"
         self.wave_url = f"http://{os.environ.get('DUT_IP', '')}/remote_fp.html"
         self.http_username = "admin"
-        self.http_password = "admin"
+        self.http_password = os.environ.get("HTTP_PASSWORD", "")
         self.setup_logging()
         self.setup_gui()
 

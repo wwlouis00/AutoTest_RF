@@ -22,7 +22,7 @@ dut_url_wifi = f"http://{os.environ.get('DUT_IP', '')}/Advanced_Wireless_Content
 esg_url = f"http://{os.environ.get('DUT_IP', '')}/display"
 wave_url = f"http://{os.environ.get('DUT_IP', '')}/remote_fp.html"
 http_username = "admin"
-http_password = "admin"
+http_password = os.environ.get("HTTP_PASSWORD", "")
 
 logging.basicConfig(level=logging.INFO, format="[%(asctime)s - %(levelname)s] - %(message)s")
 logger = logging.getLogger()
